@@ -1,23 +1,33 @@
+from typing import Any
+
 import matplotlib.pyplot as plt
 import numpy as np
+import numpy.typing as npt
 
 
-def plot_umap(embedding, names, delta_font=1e-4, display_title=False):
+def plot_umap(
+    embedding: npt.NDArray[np.float64],
+    names: list[str],
+    delta_font: float = 1e-4,
+    display_title: bool = False,
+) -> None:
     plt.scatter(embedding[:, 0], embedding[:, 1])
     plt.xticks([])
     plt.yticks([])
     plt.box(False)
 
     if display_title:
-        plt.title('UMAP projection of Epic Games tags')
+        plt.title("UMAP projection of Epic Games tags")
 
     add_labels_to_plot(plt, embedding, names, delta_font)
 
 
-def add_labels_to_plot(plt, embedding, names, delta_font=1e-4):
-    # Add a label to each node. The challenge here is that we want to
-    # position the labels to avoid overlap with other labels
-    # Reference: http://scikit-learn.org/stable/auto_examples/applications/plot_stock_market.html
+def add_labels_to_plot(
+    plt: Any,
+    embedding: npt.NDArray[np.float64],
+    names: list[str],
+    delta_font: float = 1e-4,
+) -> None:
     for index, (name, (x, y)) in enumerate(zip(names, embedding, strict=True)):
         dx = x - embedding[:, 0]
         dx[index] = 1
@@ -45,8 +55,8 @@ def add_labels_to_plot(plt, embedding, names, delta_font=1e-4):
             horizontalalignment=horizontalalignment,
             verticalalignment=verticalalignment,
             bbox={
-                'facecolor': "w",
-                'alpha': 0.6,
+                "facecolor": "w",
+                "alpha": 0.6,
             },
         )
 

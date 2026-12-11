@@ -1,9 +1,18 @@
+import logging
+
 import numpy as np
+import numpy.typing as npt
 
 from src.data_utils import JOINT_MATRIX_FNAME
 
+logger = logging.getLogger(__name__)
 
-def get_tag_joint_game_matrix(games, tags, verbose=True):
+
+def get_tag_joint_game_matrix(
+    games: dict[str, dict[str, int]],
+    tags: list[str],
+    verbose: bool = True,
+) -> npt.NDArray[np.int64]:
     tag_joint_game_matrix = np.zeros([len(tags), len(games)], dtype=int)
 
     for game_index, game_tags in enumerate(games.values()):
@@ -12,14 +21,17 @@ def get_tag_joint_game_matrix(games, tags, verbose=True):
                 tag_joint_game_matrix[tag_index][game_index] += 1
 
     if verbose:
-        print(tag_joint_game_matrix.shape)
+        logger.info("Tag-joint-game matrix shape: %s", tag_joint_game_matrix.shape)
 
-    np.savetxt(JOINT_MATRIX_FNAME, tag_joint_game_matrix, fmt='%d')
+    np.savetxt(JOINT_MATRIX_FNAME, tag_joint_game_matrix, fmt="%d")
 
     return tag_joint_game_matrix
 
 
-def get_adjacency_matrix(tag_joint_game_matrix=None, verbose=True):
+def get_adjacency_matrix(
+    tag_joint_game_matrix: npt.NDArray[np.int64] | None = None,
+    verbose: bool = True,
+) -> npt.NDArray[np.float64]:
     if tag_joint_game_matrix is None:
         tag_joint_game_matrix = np.loadtxt(JOINT_MATRIX_FNAME)
 
@@ -28,15 +40,13 @@ def get_adjacency_matrix(tag_joint_game_matrix=None, verbose=True):
         tag_joint_game_matrix.transpose(),
     )
 
-    # Make sure the diagonal of the matrix contains only zeros. See http://lvdmaaten.github.io/tsne/
     for tag_index in range(tags_adjacency_matrix.shape[0]):
         tags_adjacency_matrix[tag_index][tag_index] = 0
 
-    # Normalize the matrix to sum up to one. See http://lvdmaaten.github.io/tsne/
     tags_adjacency_matrix = tags_adjacency_matrix.astype(float)
     tags_adjacency_matrix /= tags_adjacency_matrix.sum()
 
     if verbose:
-        print(tags_adjacency_matrix.shape)
+        logger.info("Adjacency matrix shape: %s", tags_adjacency_matrix.shape)
 
     return tags_adjacency_matrix

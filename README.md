@@ -17,6 +17,12 @@ A "tag" is a word or expression attached to a game, as can be seen [on the store
 pip install -r requirements.txt
 ```
 
+-   For development (tests, linting), also install:
+
+```bash
+pip install -r requirements-dev.txt
+```
+
 ## Data source
 
 The file `data/page_mappings.json`:
@@ -31,10 +37,33 @@ To download tags to `data/poll_summary.json` and `data/poll_dictionary.json`, ru
 python download_tags.py
 ```
 
+Options:
+- `-v` / `--verbose`: Enable debug logging
+- `--locale LOCALE`: Set the locale for API queries (default: `en`)
+- `--no-localizations`: Skip localizations in API queries
+
 To analyze the joint occurences of tags for each game, run:
 
 ```bash
 python map_tags.py
+```
+
+Options:
+- `-v` / `--verbose`: Enable debug logging
+
+## Development
+
+### Running tests
+
+```bash
+pytest
+```
+
+### Linting
+
+```bash
+ruff check .
+ruff format --check .
 ```
 
 To create a mapping of tags, run [`epic_games_tag_mapping.ipynb`][colab-notebook]

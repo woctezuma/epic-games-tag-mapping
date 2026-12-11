@@ -1,24 +1,31 @@
+import logging
+from typing import Any
+
 import backoff
 import requests
+
+logger = logging.getLogger(__name__)
 
 GRAPHQL_API_URL = "https://graphql.epicgames.com/ue/graphql"
 
 
-def send_post_request_to_api(json_data, verbose=True):
+def send_post_request_to_api(
+    json_data: dict[str, Any], verbose: bool = True
+) -> dict[str, Any] | None:
     r = to_response(json_data)
     return to_data(r, verbose=verbose)
 
 
 @backoff.on_predicate(backoff.expo, lambda r: not r.ok, max_tries=3)
-def to_response(json_data):
+def to_response(json_data: dict[str, Any]) -> requests.Response:
     return requests.post(GRAPHQL_API_URL, json=json_data)
 
 
-def to_data(response, verbose=True):
+def to_data(response: requests.Response, verbose: bool = True) -> dict[str, Any] | None:
     if response.ok:
         data = response.json()
     else:
         data = None
         if verbose:
-            print(f"Status code = {response.status_code}")
+            logger.warning("Status code = %s", response.status_code)
     return data

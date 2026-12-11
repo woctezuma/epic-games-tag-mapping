@@ -1,14 +1,15 @@
 import json
 from pathlib import Path
+from typing import Any
 
 
-def load_json(fname):
-    with Path(fname).open(encoding='utf8') as f:
+def load_json(fname: str | Path) -> Any:
+    with Path(fname).open(encoding="utf8") as f:
         data = json.load(f)
     return data
 
 
-def load_json_failsafe(fname):
+def load_json_failsafe(fname: str | Path) -> dict[str, Any]:
     try:
         data = load_json(fname)
     except FileNotFoundError:
@@ -16,8 +17,10 @@ def load_json_failsafe(fname):
     return data
 
 
-def save_json(data, fname, prettify=False, indent=4):
-    with Path(fname).open('w', encoding='utf8') as f:
+def save_json(
+    data: Any, fname: str | Path, prettify: bool = False, indent: int = 4
+) -> None:
+    with Path(fname).open("w", encoding="utf8") as f:
         if prettify:
             json.dump(data, f, indent=indent)
         else:
