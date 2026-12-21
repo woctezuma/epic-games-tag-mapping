@@ -3,7 +3,7 @@ from collections.abc import Iterable
 
 import tqdm
 
-from src.data_utils import POLL_DATA_FNAME
+from src.data_utils import get_poll_data_fname
 from src.json_utils import load_json_failsafe, save_json
 from src.parse_utils import are_dummy_poll_results
 from src.query_game_polls import to_game_polls
@@ -18,7 +18,8 @@ def download_poll_data(
     num_steps_between_saves: int = 100,
     verbose: bool = True,
 ) -> dict[str, list | None]:
-    poll_data = load_json_failsafe(POLL_DATA_FNAME)
+    poll_data_fname = get_poll_data_fname(locale, include_localizations)
+    poll_data = load_json_failsafe(poll_data_fname)
 
     sandbox_ids = list(sandbox_ids)
     num_sandboxes = len(sandbox_ids)
@@ -26,7 +27,7 @@ def download_poll_data(
     for counter, sandbox_id in enumerate(
         tqdm.tqdm(sandbox_ids, desc="Downloading polls", disable=not verbose), start=1
     ):
-        if sandbox_id in poll_data:
+        if poll_data.get(sandbox_id) is not None:
             continue
 
         poll_results = to_game_polls(
@@ -41,11 +42,14 @@ def download_poll_data(
                 "[%d/%d] %s -> %s", counter, num_sandboxes, sandbox_id, poll_results
             )
 
-        poll_data[sandbox_id] = poll_results
+        if poll_results is None:
+            poll_data.pop(sandbox_id, None)
+        else:
+            poll_data[sandbox_id] = poll_results
 
         if counter % num_steps_between_saves == 0:
-            save_json(poll_data, POLL_DATA_FNAME, prettify=True)
+            save_json(poll_data, poll_data_fname, prettify=True)
 
-    save_json(poll_data, POLL_DATA_FNAME, prettify=True)
+    save_json(poll_data, poll_data_fname, prettify=True)
 
     return poll_data

@@ -10,7 +10,7 @@ A "tag" is a word or expression attached to a game, as can be seen [on the store
 
 ## Requirements
 
--   Install the latest version of [Python 3.X][python].
+-   Install [Python 3.10 or later][python].
 -   Install the required packages:
 
 ```bash
@@ -25,9 +25,7 @@ pip install -r requirements-dev.txt
 
 ## Data source
 
-The file `data/page_mappings.json`:
-- contains the mapping between page slugs and sandbox IDs,
-- was copied from [`woctezuma/epic-games-tracker`][egs-tracker].
+The file `data/page_mappings.json` contains the mapping between page slugs and sandbox IDs. It is included in the repository and was copied from [`woctezuma/epic-games-tracker`][egs-tracker]. Other files in `data/` are generated locally and ignored by git.
 
 ## Usage
 
@@ -38,9 +36,11 @@ python download_tags.py
 ```
 
 Options:
-- `-v` / `--verbose`: Enable debug logging
+- `-v` / `--verbose`: Enable debug logging and progress output
 - `--locale LOCALE`: Set the locale for API queries (default: `en`)
-- `--no-localizations`: Skip localizations in API queries
+- `--no-localizations`: Skip localizations in API queries and use tag IDs as display names
+
+Download caches are separated by locale and localization settings. Failed requests are not cached and are retried on the next run.
 
 To analyze the joint occurences of tags for each game, run:
 

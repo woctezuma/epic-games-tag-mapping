@@ -23,7 +23,10 @@ def main() -> None:
         description="Download tags from the Epic Games store."
     )
     parser.add_argument(
-        "-v", "--verbose", action="store_true", help="Enable debug logging."
+        "-v",
+        "--verbose",
+        action="store_true",
+        help="Enable debug logging and progress output.",
     )
     parser.add_argument(
         "--locale", type=str, default="en", help="Locale for API queries (default: en)."
@@ -43,7 +46,7 @@ def main() -> None:
         sandbox_ids=page_mappings.values(),
         locale=args.locale,
         include_localizations=not args.no_localizations,
-        verbose=True,
+        verbose=args.verbose,
     )
 
     parse_poll_summary(poll_data)

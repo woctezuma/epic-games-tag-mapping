@@ -20,7 +20,9 @@ def load_json_failsafe(fname: str | Path) -> dict[str, Any]:
 def save_json(
     data: Any, fname: str | Path, prettify: bool = False, indent: int = 4
 ) -> None:
-    with Path(fname).open("w", encoding="utf8") as f:
+    path = Path(fname)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf8") as f:
         if prettify:
             json.dump(data, f, indent=indent)
         else:
