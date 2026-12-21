@@ -1,6 +1,7 @@
 from unittest.mock import patch
 
 import numpy as np
+import pytest
 
 from src.matrix_utils import get_adjacency_matrix, get_tag_joint_game_matrix
 
@@ -32,3 +33,10 @@ def test_get_adjacency_matrix_diagonal_zero():
     assert adj_matrix.shape == (3, 3)
     assert np.allclose(np.diag(adj_matrix), 0)
     assert np.isclose(adj_matrix.sum(), 1.0)
+
+
+def test_get_adjacency_matrix_rejects_zero_total_weight():
+    joint_matrix = np.zeros((2, 2), dtype=int)
+
+    with pytest.raises(ValueError, match="zero total weight"):
+        get_adjacency_matrix(joint_matrix, verbose=False)

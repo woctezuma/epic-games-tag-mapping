@@ -23,11 +23,13 @@ def check_fields(
         )
 
     for field in LOCALIZATION_FIELDS:
-        if poll_description[field] != poll_localizations[field]:
+        if field not in poll_description and field not in poll_localizations:
+            continue
+        if poll_description.get(field) != poll_localizations.get(field):
             logger.warning(
                 "[%s] %s -> %s != %s",
                 sandbox_id,
                 field,
-                poll_description[field],
-                poll_localizations[field],
+                poll_description.get(field),
+                poll_localizations.get(field),
             )

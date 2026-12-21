@@ -13,6 +13,14 @@ def test_save_and_load_json(tmp_path):
     assert loaded == data
 
 
+def test_save_json_creates_parent_directories(tmp_path):
+    fname = tmp_path / "nested" / "test.json"
+
+    save_json({"key": "value"}, fname)
+
+    assert load_json(fname) == {"key": "value"}
+
+
 def test_load_json_failsafe_missing_file(tmp_path):
     fname = tmp_path / "nonexistent.json"
     result = load_json_failsafe(fname)

@@ -1,5 +1,6 @@
 # Data directory (generated files)
-data/
+data/*
+!data/page_mappings.json
 
 # Python
 __pycache__/

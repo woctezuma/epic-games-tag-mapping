@@ -44,7 +44,10 @@ def get_adjacency_matrix(
         tags_adjacency_matrix[tag_index][tag_index] = 0
 
     tags_adjacency_matrix = tags_adjacency_matrix.astype(float)
-    tags_adjacency_matrix /= tags_adjacency_matrix.sum()
+    total = tags_adjacency_matrix.sum()
+    if total == 0:
+        raise ValueError("Cannot normalize an adjacency matrix with zero total weight.")
+    tags_adjacency_matrix /= total
 
     if verbose:
         logger.info("Adjacency matrix shape: %s", tags_adjacency_matrix.shape)

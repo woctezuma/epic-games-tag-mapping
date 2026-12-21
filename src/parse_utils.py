@@ -35,7 +35,7 @@ def parse_poll_dictionary(
             for element in poll_results:
                 poll_id = element["id"]
                 poll_definition_id = element[POLL_DEFINITION_FIELD]
-                poll_localizations = element["localizations"]
+                poll_localizations = element.get("localizations") or {}
 
                 poll_description = poll_dictionary.get(poll_id)
 

@@ -10,7 +10,7 @@ def sort_tags(
     tag_dictionary: dict[str, dict], verbose: bool = True
 ) -> tuple[list[str], list[str]]:
     tags = sorted(set(tag_dictionary), key=int)
-    tag_names = [tag_dictionary[tag]["resultTitle"] for tag in tags]
+    tag_names = [tag_dictionary[tag].get("resultTitle") or tag for tag in tags]
 
     if verbose:
         for tag_index, tag_title in zip(tags, tag_names, strict=True):
